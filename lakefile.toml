@@ -1,0 +1,6 @@
+name = "tunes"
+defaultTargets = ["Tunes"]
+
+[[lean_lib]]
+name = "Tunes"
+globs = ["Tunes.+"]
