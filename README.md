@@ -81,8 +81,8 @@ There are three levels of certainty:
 | C C# D F F# | 5 | ≥ 78 |  |
 | C C# D F G# | 5 | ≥ 75 |  |
 | C C# D F A | 5 | ≥ 75 |  |
-| C C# D F# G | 5 | ≥ 51 |  |
-| C C# D F# G# | 5 | ≥ 50 |  |
+| C C# D F# G | 5 | ≥ 52 |  |
+| C C# D F# G# | 5 | ≥ 51 |  |
 | C C# D# E F# | 5 | ≥ 76 |  |
 | C C# D# E G | 5 | ≥ 76 |  |
 | C C# D# F F# | 5 | ≥ 68 |  |
@@ -93,9 +93,9 @@ There are three levels of certainty:
 | C C# E F G# | 5 | ≥ 75 |  |
 | C C# E G G# | 5 | = 50 |  |
 | C D E F# G# | 5 | = 34 | [yes](Tunes/Results/S0_2_4_6_8.lean) |
-| C C# D D# E F | 6 | ≥ 79 |  |
-| C C# D D# E F# | 6 | ≥ 79 |  |
-| C C# D D# E G | 6 | ≥ 77 |  |
+| C C# D D# E F | 6 | ≥ 82 |  |
+| C C# D D# E F# | 6 | ≥ 81 |  |
+| C C# D D# E G | 6 | ≥ 79 |  |
 | C C# D D# E G# | 6 | ≥ 75 |  |
 | C C# D D# F F# | 6 | ≥ 84 |  |
 | C C# D D# F G | 6 | ≥ 75 |  |
@@ -106,89 +106,89 @@ There are three levels of certainty:
 | C C# D D# F# G# | 6 | ≥ 64 |  |
 | C C# D D# F# A | 6 | ≥ 75 |  |
 | C C# D D# G G# | 6 | ≥ 82 |  |
-| C C# D E F F# | 6 | ≥ 86 |  |
-| C C# D E F G# | 6 | ≥ 79 |  |
-| C C# D E F A | 6 | ≥ 78 |  |
-| C C# D E F A# | 6 | ≥ 83 |  |
+| C C# D E F F# | 6 | ≥ 92 |  |
+| C C# D E F G# | 6 | ≥ 80 |  |
+| C C# D E F A | 6 | ≥ 80 |  |
+| C C# D E F A# | 6 | ≥ 86 |  |
 | C C# D E F# G | 6 | ≥ 68 |  |
 | C C# D E F# G# | 6 | ≥ 60 |  |
 | C C# D E F# A# | 6 | ≥ 66 |  |
-| C C# D E G G# | 6 | ≥ 58 |  |
-| C C# D E G A# | 6 | ≥ 51 |  |
-| C C# D E G# A | 6 | ≥ 80 |  |
+| C C# D E G G# | 6 | ≥ 59 |  |
+| C C# D E G A# | 6 | ≥ 52 |  |
+| C C# D E G# A | 6 | ≥ 84 |  |
 | C C# D F F# G# | 6 | ≥ 88 |  |
 | C C# D F F# A | 6 | ≥ 81 |  |
 | C C# D F# G G# | 6 | ≥ 64 |  |
-| C C# D# E F# G | 6 | ≥ 90 |  |
+| C C# D# E F# G | 6 | ≥ 94 |  |
 | C C# D# E F# A | 6 | ≥ 88 |  |
-| C C# D# E F# A# | 6 | ≥ 88 |  |
-| C C# D# E G A | 6 | ≥ 92 |  |
+| C C# D# E F# A# | 6 | ≥ 94 |  |
+| C C# D# E G A | 6 | ≥ 94 |  |
 | C C# D# F F# A | 6 | ≥ 68 |  |
 | C C# D# F# G A | 6 | ≥ 60 |  |
 | C C# E F G# A | 6 | ≥ 78 |  |
 | C D E F# G# A# | 6 | = 36 |  |
-| C C# D D# E F F# | 7 | ≥ 87 |  |
-| C C# D D# E F G | 7 | ≥ 83 |  |
+| C C# D D# E F F# | 7 | ≥ 92 |  |
+| C C# D D# E F G | 7 | ≥ 86 |  |
 | C C# D D# E F G# | 7 | ≥ 82 |  |
-| C C# D D# E F# G | 7 | ≥ 93 |  |
-| C C# D D# E F# G# | 7 | ≥ 80 |  |
+| C C# D D# E F# G | 7 | ≥ 95 |  |
+| C C# D D# E F# G# | 7 | ≥ 81 |  |
 | C C# D D# E F# A | 7 | ≥ 88 |  |
-| C C# D D# E F# A# | 7 | ≥ 94 |  |
-| C C# D D# E G G# | 7 | ≥ 82 |  |
-| C C# D D# E G A | 7 | ≥ 92 |  |
-| C C# D D# F F# G | 7 | ≥ 86 |  |
-| C C# D D# F F# G# | 7 | ≥ 91 |  |
+| C C# D D# E F# A# | 7 | ≥ 96 |  |
+| C C# D D# E G G# | 7 | ≥ 84 |  |
+| C C# D D# E G A | 7 | ≥ 94 |  |
+| C C# D D# F F# G | 7 | ≥ 92 |  |
+| C C# D D# F F# G# | 7 | ≥ 95 |  |
 | C C# D D# F F# A | 7 | ≥ 88 |  |
 | C C# D D# F F# A# | 7 | ≥ 87 |  |
-| C C# D D# F G# A | 7 | ≥ 90 |  |
+| C C# D D# F G# A | 7 | ≥ 94 |  |
 | C C# D D# F# G G# | 7 | ≥ 88 |  |
-| C C# D D# F# G A | 7 | ≥ 88 |  |
-| C C# D E F F# G# | 7 | ≥ 88 |  |
-| C C# D E F F# A | 7 | ≥ 90 |  |
-| C C# D E F G# A | 7 | ≥ 81 |  |
-| C C# D E F G# A# | 7 | ≥ 92 |  |
+| C C# D D# F# G A | 7 | ≥ 90 |  |
+| C C# D E F F# G# | 7 | ≥ 93 |  |
+| C C# D E F F# A | 7 | ≥ 93 |  |
+| C C# D E F G# A | 7 | ≥ 84 |  |
+| C C# D E F G# A# | 7 | ≥ 94 |  |
 | C C# D E F# G G# | 7 | ≥ 72 |  |
 | C C# D E F# G A# | 7 | ≥ 78 |  |
 | C C# D E F# G# A# | 7 | ≥ 66 |  |
 | C C# D F F# G# A | 7 | ≥ 94 |  |
-| C C# D# E F# G A | 7 | ≥ 94 |  |
-| C C# D D# E F F# G | 8 | ≥ 93 |  |
-| C C# D D# E F F# G# | 8 | ≥ 94 |  |
-| C C# D D# E F F# A | 8 | ≥ 90 |  |
-| C C# D D# E F G G# | 8 | ≥ 93 |  |
-| C C# D D# E F G A | 8 | ≥ 92 |  |
+| C C# D# E F# G A | 7 | ≥ 114 |  |
+| C C# D D# E F F# G | 8 | ≥ 96 |  |
+| C C# D D# E F F# G# | 8 | ≥ 96 |  |
+| C C# D D# E F F# A | 8 | ≥ 93 |  |
+| C C# D D# E F G G# | 8 | ≥ 95 |  |
+| C C# D D# E F G A | 8 | ≥ 94 |  |
 | C C# D D# E F G A# | 8 | ≥ 88 |  |
-| C C# D D# E F G# A | 8 | ≥ 91 |  |
-| C C# D D# E F# G G# | 8 | ≥ 93 |  |
-| C C# D D# E F# G A | 8 | ≥ 98 |  |
-| C C# D D# E F# G A# | 8 | ≥ 95 |  |
-| C C# D D# E F# G# A | 8 | ≥ 88 |  |
-| C C# D D# E F# G# A# | 8 | ≥ 94 |  |
+| C C# D D# E F G# A | 8 | ≥ 94 |  |
+| C C# D D# E F# G G# | 8 | ≥ 95 |  |
+| C C# D D# E F# G A | 8 | ≥ 114 |  |
+| C C# D D# E F# G A# | 8 | ≥ 114 |  |
+| C C# D D# E F# G# A | 8 | ≥ 93 |  |
+| C C# D D# E F# G# A# | 8 | ≥ 96 |  |
 | C C# D D# E G G# A | 8 | ≥ 94 |  |
-| C C# D D# F F# G G# | 8 | ≥ 91 |  |
-| C C# D D# F F# G# A | 8 | ≥ 94 |  |
-| C C# D D# F F# A A# | 8 | ≥ 88 |  |
-| C C# D D# F# G G# A | 8 | ≥ 88 |  |
-| C C# D E F F# G# A | 8 | ≥ 94 |  |
-| C C# D E F F# G# A# | 8 | ≥ 92 |  |
+| C C# D D# F F# G G# | 8 | ≥ 104 |  |
+| C C# D D# F F# G# A | 8 | ≥ 114 |  |
+| C C# D D# F F# A A# | 8 | ≥ 92 |  |
+| C C# D D# F# G G# A | 8 | ≥ 94 |  |
+| C C# D E F F# G# A | 8 | ≥ 95 |  |
+| C C# D E F F# G# A# | 8 | ≥ 94 |  |
 | C C# D E F# G G# A# | 8 | ≥ 78 |  |
-| C C# D# E F# G A A# | 8 | ≥ 94 |  |
-| C C# D D# E F F# G G# | 9 | ≥ 94 |  |
-| C C# D D# E F F# G A | 9 | ≥ 102 |  |
-| C C# D D# E F F# G# A | 9 | ≥ 95 |  |
-| C C# D D# E F F# G# A# | 9 | ≥ 94 |  |
-| C C# D D# E F G G# A | 9 | ≥ 94 |  |
-| C C# D D# E F# G G# A | 9 | ≥ 98 |  |
-| C C# D D# E F# G G# A# | 9 | ≥ 96 |  |
-| C C# D D# E F# G A A# | 9 | ≥ 100 |  |
-| C C# D E F F# G# A A# | 9 | ≥ 94 |  |
-| C C# D D# E F F# G G# A | 10 | ≥ 102 |  |
-| C C# D D# E F F# G G# A# | 10 | ≥ 102 |  |
-| C C# D D# E F F# G A A# | 10 | ≥ 102 |  |
-| C C# D D# E F F# G# A A# | 10 | ≥ 96 |  |
-| C C# D D# E F# G G# A A# | 10 | ≥ 100 |  |
-| C C# D D# E F F# G G# A A# | 11 | ≥ 102 |  |
-| C C# D D# E F F# G G# A A# B | 12 | ≥ 102 |  |
+| C C# D# E F# G A A# | 8 | ≥ 114 |  |
+| C C# D D# E F F# G G# | 9 | ≥ 104 |  |
+| C C# D D# E F F# G A | 9 | ≥ 114 |  |
+| C C# D D# E F F# G# A | 9 | ≥ 114 |  |
+| C C# D D# E F F# G# A# | 9 | ≥ 96 |  |
+| C C# D D# E F G G# A | 9 | ≥ 95 |  |
+| C C# D D# E F# G G# A | 9 | ≥ 114 |  |
+| C C# D D# E F# G G# A# | 9 | ≥ 114 |  |
+| C C# D D# E F# G A A# | 9 | ≥ 114 |  |
+| C C# D E F F# G# A A# | 9 | ≥ 95 |  |
+| C C# D D# E F F# G G# A | 10 | ≥ 114 |  |
+| C C# D D# E F F# G G# A# | 10 | ≥ 114 |  |
+| C C# D D# E F F# G A A# | 10 | ≥ 114 |  |
+| C C# D D# E F F# G# A A# | 10 | ≥ 114 |  |
+| C C# D D# E F# G G# A A# | 10 | ≥ 114 |  |
+| C C# D D# E F F# G G# A A# | 11 | ≥ 114 |  |
+| C C# D D# E F F# G G# A A# B | 12 | ≥ 114 |  |
 <!-- end -->
 
 </details>
