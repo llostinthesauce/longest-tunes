@@ -1,16 +1,31 @@
-# The longest tune in every scale
+# longest-tunes
 
-Write a tune using only the notes of some scale, following one rule:
+A search for the longest melody you can write in every 12-tone scale under one rule, with [Lean](https://lean-lang.org) proofs for some of the scales solved so far.
+
+The rule:
 
 > No three notes evenly spaced in time may be evenly spaced in pitch.
 
 So C–D–E is banned, whether the notes are next to each other or ten beats apart, and so is the same note three times. Octaves are ignored: pitches live on the 12-hour clock, and `a, b, c` is evenly spaced when `a + c = 2b (mod 12)`.
 
-Van der Waerden's theorem says every such tune must end. So each scale has a longest one. This project looks for all of them, and proves the answers in [Lean](https://lean-lang.org).
+Van der Waerden's theorem says every such tune must end, so each scale has a longest one. This project looks for all of them.
+
+**Status:** in progress. As of December 22, 2026, 38 of the 157 scale types are settled, 29 of them with a Lean proof. The other 119 have only a lower bound. Most of the settled ones are small scales, with four notes or fewer.
+
+## Results
 
 Transposing a scale, or multiplying its pitches by 5, 7 or 11, doesn't change the answer. That leaves 157 types of scale. The table lists one of each, so a familiar scale may appear in disguise: the pentatonic scale is `C C# D D# E`, and the major scale is `C C# D D# E F F#`.
 
-## Results
+There are three levels of certainty:
+
+| In the table | What it means |
+|---|---|
+| `=` with a theorem | Proved in Lean that nothing longer exists |
+| `=` without a theorem | A SAT solver (a program that settles large yes-or-no puzzles) found that nothing longer exists. Lean hasn't checked it |
+| `≥` | The longest tune found so far. A longer one may exist |
+
+<details>
+<summary>Full table: all 157 scale types</summary>
 
 <!-- table -->
 **38 of 157 scale types solved.** `=` means nothing longer exists; `≥` is the longest found so far.
@@ -176,10 +191,12 @@ Transposing a scale, or multiplying its pitches by 5, 7 or 11, doesn't change th
 | C C# D D# E F F# G G# A A# B | 12 | ≥ 102 |  |
 <!-- end -->
 
+</details>
+
 ## How it works
 
-1. `search.py` looks for longer and longer tunes with a SAT solver ([CaDiCaL](https://github.com/arminbiere/cadical), which ships with Lean), until the solver says one more note is impossible. Every tune is checked directly against the rule.
-2. `certify.py` makes the solver write down *why* it is impossible, and generates a Lean theorem for each solved scale.
+1. `search.py` looks for longer and longer tunes with a SAT solver ([CaDiCaL](https://github.com/arminbiere/cadical), which ships with Lean), until the solver says one more note is impossible. Every tune it finds is checked directly against the rule.
+2. `certify.py` makes the solver write down *why* it is impossible, and generates a Lean theorem for each solved scale whose certificate stays under the size and time limits.
 3. `Tunes/Basic.lean` states the rule and proves, once for all scales, that such a certificate really does settle the question. It uses the verified certificate checker in Lean's standard library.
 
 A theorem looks like this. It says the longest tune on a diminished seventh chord has exactly 17 notes:
@@ -188,23 +205,40 @@ A theorem looks like this. It says the longest tune on a diminished seventh chor
 theorem S0_3_6_9 : IsLongest [0, 3, 6, 9] 17
 ```
 
-**What you are trusting.** The theorems use `native_decide`, so they rely on Lean's compiler as well as its kernel. A scale marked `=` without a theorem rests on the SAT solver alone.
+### What you are trusting
+
+Each theorem has two halves. Lean's kernel, its small trusted core, checks that the tune obeys the rule. The certificate check uses `native_decide`, which runs compiled code. So the theorems rely on Lean's compiler as well as its kernel.
 
 ## Check it yourself
 
-You need [elan](https://github.com/leanprover/elan) and Python 3. Certificates can reach 100 MB each, so they are regenerated rather than stored here:
+You need [elan](https://github.com/leanprover/elan), which installs the right Lean version, and Python 3. The scripts use only Python's standard library. Certificates can reach 100 MB each, so they are regenerated rather than stored here:
 
-```sh
+```bash
 lake build Tunes.Basic
 CADICAL="$(lean --print-prefix)/bin/cadical"
 python3 certify.py results/best.json --cadical "$CADICAL"
 lake build
 ```
 
-To search for longer tunes:
+`certify.py` allows 10 minutes and 100 MB per scale by default, and prints `NOT certified` for a scale that goes over. Raise the limits with `--limit` (seconds) and `--max-mb`. To try one scale, add `--only 0,3,6,9`.
 
-```sh
-python3 search.py --cadical "$CADICAL" --start results/best.json --stages 60 --lanes 4
+To search for longer tunes, spending about a minute on each unsolved scale:
+
+```bash
+python3 search.py --cadical "$CADICAL" --start results/best.json --out results.json --stages 60 --lanes 4
+```
+
+Progress is saved as it goes, so you can stop it and run the same command again. `table.py` rebuilds the table above from `results/best.json`.
+
+## Project layout
+
+```text
+search.py          finds long tunes and settles scales
+certify.py         turns solved scales into Lean theorems
+table.py           rewrites the results table in this file
+Tunes/Basic.lean   the rule, and the proof behind every theorem
+Tunes/Results/     one theorem per proved scale
+results/           the best tune known for each scale
 ```
 
 ## Prior work
