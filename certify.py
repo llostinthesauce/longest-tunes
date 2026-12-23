@@ -3,7 +3,7 @@
 The solver writes a certificate that length+1 is impossible; Lean re-checks it.
 usage: certify.py --cadical PATH results.json [--limit SECONDS] [--max-mb MB] [--lanes N] [--only 0,3,6,9]
 """
-import argparse, json, os, subprocess, tempfile, time
+import argparse, json, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,13 +28,19 @@ def one(a, row):
         return name + " already done"
     with tempfile.TemporaryDirectory() as d:
         Path(d, "x.cnf").write_text(dimacs(A, n + 1))
-        p = subprocess.run([a.cadical, "-q", "-t", str(a.limit), "--lrat", "--no-binary", d + "/x.cnf", d + "/x.lrat"],
-                           capture_output=True, text=True)
-        size = os.path.getsize(d + "/x.lrat") / 1e6 if os.path.exists(d + "/x.lrat") else 0
-        if p.returncode != 20:
-            return "%s n=%d NOT certified: solver exit %d after %ds" % (name, n, p.returncode, time.time() - t0)
-        if size > a.max_mb:
-            return "%s n=%d NOT certified: certificate is %.0f MB" % (name, n, size)
+        out = Path(d, "x.lrat")
+        p = subprocess.Popen([a.cadical, "-q", "-t", str(a.limit), "--lrat", "--no-binary", d + "/x.cnf", str(out)],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        size = lambda: out.stat().st_size / 1e6 if out.exists() else 0
+        while p.poll() is None:  # stop early, so a huge certificate cannot fill the disk
+            if size() > a.max_mb:
+                p.kill()
+                p.wait()
+                return "%s n=%d NOT certified: certificate passed %.0f MB after %ds" % (name, n, a.max_mb, time.time() - t0)
+            time.sleep(0.2)
+        size = size()
+        if p.returncode != 20 or size > a.max_mb:
+            return "%s n=%d NOT certified: solver exit %d, %.0f MB after %ds" % (name, n, p.returncode, size, time.time() - t0)
         cert.write_bytes(Path(d, "x.lrat").read_bytes())
     lean.write_text("""import Tunes.Basic
 
