@@ -10,7 +10,7 @@ So C–D–E is banned, whether the notes are next to each other or ten beats ap
 
 Van der Waerden's theorem says every such tune must end, so each scale has a longest one. This project looks for all of them.
 
-**Status:** in progress. As of December 22, 2026, 38 of the 157 scale types are settled, 29 of them with a Lean proof. The other 119 have only a lower bound. Most of the settled ones are small scales, with four notes or fewer.
+**Status:** the first full search finished on December 26, 2026. It settled 39 of the 157 scale types, 34 of them with a Lean proof. The other 118 have only a lower bound, though a known result settles four of those (see [Prior work](#prior-work)). Most of the settled ones are small scales, with four notes or fewer. The longest tune found so far has 122 notes. It uses 10 of the 12 pitches and reads the same backwards.
 
 ## Results
 
@@ -24,11 +24,13 @@ There are three levels of certainty:
 | `=` without a theorem | A SAT solver (a program that settles large yes-or-no puzzles) found that nothing longer exists. Lean hasn't checked it |
 | `≥` | The longest tune found so far. A longer one may exist |
 
+Some of the 157 are the same puzzle in different clothes: if matching up the notes of two scales also matches up which triples are banned, they have the same answer. By a computer check, that leaves at most 138 different puzzles.
+
 <details>
 <summary>Full table: all 157 scale types</summary>
 
 <!-- table -->
-**38 of 157 scale types solved.** `=` means nothing longer exists; `≥` is the longest found so far.
+**39 of 157 scale types solved.** `=` means nothing longer exists; `≥` is the longest found so far.
 
 | Scale | Notes | Longest tune | Lean theorem |
 |---|---|---|---|
@@ -49,20 +51,20 @@ There are three levels of certainty:
 | C E G# | 3 | = 8 | [yes](Tunes/Results/S0_4_8.lean) |
 | C C# D D# | 4 | = 39 | [yes](Tunes/Results/S0_1_2_3.lean) |
 | C C# D E | 4 | = 39 | [yes](Tunes/Results/S0_1_2_4.lean) |
-| C C# D F | 4 | = 52 |  |
+| C C# D F | 4 | = 52 | [yes](Tunes/Results/S0_1_2_5.lean) |
 | C C# D F# | 4 | = 38 | [yes](Tunes/Results/S0_1_2_6.lean) |
 | C C# D G | 4 | = 30 | [yes](Tunes/Results/S0_1_2_7.lean) |
 | C C# D# E | 4 | ≥ 75 |  |
-| C C# D# F | 4 | = 52 |  |
+| C C# D# F | 4 | = 52 | [yes](Tunes/Results/S0_1_3_5.lean) |
 | C C# D# F# | 4 | = 40 | [yes](Tunes/Results/S0_1_3_6.lean) |
-| C C# D# G | 4 | = 50 |  |
+| C C# D# G | 4 | = 50 | [yes](Tunes/Results/S0_1_3_7.lean) |
 | C C# D# A | 4 | = 40 | [yes](Tunes/Results/S0_1_3_9.lean) |
 | C C# D# A# | 4 | ≥ 75 |  |
 | C C# E F | 4 | ≥ 75 |  |
 | C C# E G | 4 | = 40 | [yes](Tunes/Results/S0_1_4_7.lean) |
 | C C# E G# | 4 | = 30 | [yes](Tunes/Results/S0_1_4_8.lean) |
 | C C# E A | 4 | ≥ 75 |  |
-| C C# F F# | 4 | = 50 |  |
+| C C# F F# | 4 | = 50 | [yes](Tunes/Results/S0_1_5_6.lean) |
 | C C# F# G | 4 | = 29 | [yes](Tunes/Results/S0_1_6_7.lean) |
 | C D E F# | 4 | = 31 | [yes](Tunes/Results/S0_2_4_6.lean) |
 | C D E G# | 4 | = 22 | [yes](Tunes/Results/S0_2_4_8.lean) |
@@ -70,11 +72,11 @@ There are three levels of certainty:
 | C D# F# A | 4 | = 17 | [yes](Tunes/Results/S0_3_6_9.lean) |
 | C C# D D# E | 5 | ≥ 75 |  |
 | C C# D D# F | 5 | ≥ 75 |  |
-| C C# D D# F# | 5 | ≥ 54 |  |
+| C C# D D# F# | 5 | ≥ 56 |  |
 | C C# D D# G | 5 | ≥ 55 |  |
 | C C# D E F | 5 | ≥ 76 |  |
-| C C# D E F# | 5 | ≥ 56 |  |
-| C C# D E G | 5 | ≥ 46 |  |
+| C C# D E F# | 5 | ≥ 57 |  |
+| C C# D E G | 5 | = 46 |  |
 | C C# D E G# | 5 | = 50 |  |
 | C C# D E A | 5 | ≥ 75 |  |
 | C C# D E A# | 5 | ≥ 49 |  |
@@ -83,13 +85,13 @@ There are three levels of certainty:
 | C C# D F A | 5 | ≥ 75 |  |
 | C C# D F# G | 5 | ≥ 52 |  |
 | C C# D F# G# | 5 | ≥ 51 |  |
-| C C# D# E F# | 5 | ≥ 76 |  |
-| C C# D# E G | 5 | ≥ 76 |  |
+| C C# D# E F# | 5 | ≥ 78 |  |
+| C C# D# E G | 5 | ≥ 78 |  |
 | C C# D# F F# | 5 | ≥ 68 |  |
 | C C# D# F A | 5 | = 52 |  |
-| C C# D# F# G | 5 | ≥ 57 |  |
+| C C# D# F# G | 5 | ≥ 58 |  |
 | C C# D# F# A | 5 | = 43 |  |
-| C C# D# G A | 5 | ≥ 56 |  |
+| C C# D# G A | 5 | ≥ 58 |  |
 | C C# E F G# | 5 | ≥ 75 |  |
 | C C# E G G# | 5 | = 50 |  |
 | C D E F# G# | 5 | = 34 | [yes](Tunes/Results/S0_2_4_6_8.lean) |
@@ -99,7 +101,7 @@ There are three levels of certainty:
 | C C# D D# E G# | 6 | ≥ 75 |  |
 | C C# D D# F F# | 6 | ≥ 84 |  |
 | C C# D D# F G | 6 | ≥ 75 |  |
-| C C# D D# F G# | 6 | ≥ 79 |  |
+| C C# D D# F G# | 6 | ≥ 80 |  |
 | C C# D D# F A | 6 | ≥ 79 |  |
 | C C# D D# F A# | 6 | ≥ 75 |  |
 | C C# D D# F# G | 6 | ≥ 78 |  |
@@ -109,7 +111,7 @@ There are three levels of certainty:
 | C C# D E F F# | 6 | ≥ 92 |  |
 | C C# D E F G# | 6 | ≥ 80 |  |
 | C C# D E F A | 6 | ≥ 80 |  |
-| C C# D E F A# | 6 | ≥ 86 |  |
+| C C# D E F A# | 6 | ≥ 90 |  |
 | C C# D E F# G | 6 | ≥ 68 |  |
 | C C# D E F# G# | 6 | ≥ 60 |  |
 | C C# D E F# A# | 6 | ≥ 66 |  |
@@ -119,76 +121,76 @@ There are three levels of certainty:
 | C C# D F F# G# | 6 | ≥ 88 |  |
 | C C# D F F# A | 6 | ≥ 81 |  |
 | C C# D F# G G# | 6 | ≥ 64 |  |
-| C C# D# E F# G | 6 | ≥ 94 |  |
+| C C# D# E F# G | 6 | ≥ 96 |  |
 | C C# D# E F# A | 6 | ≥ 88 |  |
-| C C# D# E F# A# | 6 | ≥ 94 |  |
-| C C# D# E G A | 6 | ≥ 94 |  |
+| C C# D# E F# A# | 6 | ≥ 96 |  |
+| C C# D# E G A | 6 | ≥ 96 |  |
 | C C# D# F F# A | 6 | ≥ 68 |  |
 | C C# D# F# G A | 6 | ≥ 60 |  |
 | C C# E F G# A | 6 | ≥ 78 |  |
-| C D E F# G# A# | 6 | = 36 |  |
+| C D E F# G# A# | 6 | = 36 | [yes](Tunes/Results/S0_2_4_6_8_10.lean) |
 | C C# D D# E F F# | 7 | ≥ 92 |  |
-| C C# D D# E F G | 7 | ≥ 86 |  |
-| C C# D D# E F G# | 7 | ≥ 82 |  |
-| C C# D D# E F# G | 7 | ≥ 95 |  |
+| C C# D D# E F G | 7 | ≥ 90 |  |
+| C C# D D# E F G# | 7 | ≥ 83 |  |
+| C C# D D# E F# G | 7 | ≥ 96 |  |
 | C C# D D# E F# G# | 7 | ≥ 81 |  |
-| C C# D D# E F# A | 7 | ≥ 88 |  |
+| C C# D D# E F# A | 7 | ≥ 90 |  |
 | C C# D D# E F# A# | 7 | ≥ 96 |  |
 | C C# D D# E G G# | 7 | ≥ 84 |  |
-| C C# D D# E G A | 7 | ≥ 94 |  |
+| C C# D D# E G A | 7 | ≥ 96 |  |
 | C C# D D# F F# G | 7 | ≥ 92 |  |
-| C C# D D# F F# G# | 7 | ≥ 95 |  |
+| C C# D D# F F# G# | 7 | ≥ 96 |  |
 | C C# D D# F F# A | 7 | ≥ 88 |  |
-| C C# D D# F F# A# | 7 | ≥ 87 |  |
-| C C# D D# F G# A | 7 | ≥ 94 |  |
+| C C# D D# F F# A# | 7 | ≥ 91 |  |
+| C C# D D# F G# A | 7 | ≥ 96 |  |
 | C C# D D# F# G G# | 7 | ≥ 88 |  |
 | C C# D D# F# G A | 7 | ≥ 90 |  |
-| C C# D E F F# G# | 7 | ≥ 93 |  |
+| C C# D E F F# G# | 7 | ≥ 95 |  |
 | C C# D E F F# A | 7 | ≥ 93 |  |
-| C C# D E F G# A | 7 | ≥ 84 |  |
-| C C# D E F G# A# | 7 | ≥ 94 |  |
+| C C# D E F G# A | 7 | ≥ 89 |  |
+| C C# D E F G# A# | 7 | ≥ 96 |  |
 | C C# D E F# G G# | 7 | ≥ 72 |  |
 | C C# D E F# G A# | 7 | ≥ 78 |  |
 | C C# D E F# G# A# | 7 | ≥ 66 |  |
-| C C# D F F# G# A | 7 | ≥ 94 |  |
+| C C# D F F# G# A | 7 | ≥ 96 |  |
 | C C# D# E F# G A | 7 | ≥ 114 |  |
 | C C# D D# E F F# G | 8 | ≥ 96 |  |
 | C C# D D# E F F# G# | 8 | ≥ 96 |  |
 | C C# D D# E F F# A | 8 | ≥ 93 |  |
-| C C# D D# E F G G# | 8 | ≥ 95 |  |
-| C C# D D# E F G A | 8 | ≥ 94 |  |
-| C C# D D# E F G A# | 8 | ≥ 88 |  |
-| C C# D D# E F G# A | 8 | ≥ 94 |  |
-| C C# D D# E F# G G# | 8 | ≥ 95 |  |
+| C C# D D# E F G G# | 8 | ≥ 99 |  |
+| C C# D D# E F G A | 8 | ≥ 97 |  |
+| C C# D D# E F G A# | 8 | ≥ 90 |  |
+| C C# D D# E F G# A | 8 | ≥ 96 |  |
+| C C# D D# E F# G G# | 8 | ≥ 96 |  |
 | C C# D D# E F# G A | 8 | ≥ 114 |  |
 | C C# D D# E F# G A# | 8 | ≥ 114 |  |
-| C C# D D# E F# G# A | 8 | ≥ 93 |  |
+| C C# D D# E F# G# A | 8 | ≥ 95 |  |
 | C C# D D# E F# G# A# | 8 | ≥ 96 |  |
-| C C# D D# E G G# A | 8 | ≥ 94 |  |
-| C C# D D# F F# G G# | 8 | ≥ 104 |  |
-| C C# D D# F F# G# A | 8 | ≥ 114 |  |
+| C C# D D# E G G# A | 8 | ≥ 96 |  |
+| C C# D D# F F# G G# | 8 | ≥ 105 |  |
+| C C# D D# F F# G# A | 8 | ≥ 116 |  |
 | C C# D D# F F# A A# | 8 | ≥ 92 |  |
 | C C# D D# F# G G# A | 8 | ≥ 94 |  |
-| C C# D E F F# G# A | 8 | ≥ 95 |  |
-| C C# D E F F# G# A# | 8 | ≥ 94 |  |
+| C C# D E F F# G# A | 8 | ≥ 98 |  |
+| C C# D E F F# G# A# | 8 | ≥ 96 |  |
 | C C# D E F# G G# A# | 8 | ≥ 78 |  |
 | C C# D# E F# G A A# | 8 | ≥ 114 |  |
-| C C# D D# E F F# G G# | 9 | ≥ 104 |  |
+| C C# D D# E F F# G G# | 9 | ≥ 107 |  |
 | C C# D D# E F F# G A | 9 | ≥ 114 |  |
-| C C# D D# E F F# G# A | 9 | ≥ 114 |  |
-| C C# D D# E F F# G# A# | 9 | ≥ 96 |  |
-| C C# D D# E F G G# A | 9 | ≥ 95 |  |
-| C C# D D# E F# G G# A | 9 | ≥ 114 |  |
+| C C# D D# E F F# G# A | 9 | ≥ 116 |  |
+| C C# D D# E F F# G# A# | 9 | ≥ 97 |  |
+| C C# D D# E F G G# A | 9 | ≥ 99 |  |
+| C C# D D# E F# G G# A | 9 | ≥ 116 |  |
 | C C# D D# E F# G G# A# | 9 | ≥ 114 |  |
-| C C# D D# E F# G A A# | 9 | ≥ 114 |  |
-| C C# D E F F# G# A A# | 9 | ≥ 95 |  |
-| C C# D D# E F F# G G# A | 10 | ≥ 114 |  |
-| C C# D D# E F F# G G# A# | 10 | ≥ 114 |  |
-| C C# D D# E F F# G A A# | 10 | ≥ 114 |  |
-| C C# D D# E F F# G# A A# | 10 | ≥ 114 |  |
-| C C# D D# E F# G G# A A# | 10 | ≥ 114 |  |
-| C C# D D# E F F# G G# A A# | 11 | ≥ 114 |  |
-| C C# D D# E F F# G G# A A# B | 12 | ≥ 114 |  |
+| C C# D D# E F# G A A# | 9 | ≥ 116 |  |
+| C C# D E F F# G# A A# | 9 | ≥ 100 |  |
+| C C# D D# E F F# G G# A | 10 | ≥ 118 |  |
+| C C# D D# E F F# G G# A# | 10 | ≥ 122 |  |
+| C C# D D# E F F# G A A# | 10 | ≥ 116 |  |
+| C C# D D# E F F# G# A A# | 10 | ≥ 116 |  |
+| C C# D D# E F# G G# A A# | 10 | ≥ 116 |  |
+| C C# D D# E F F# G G# A A# | 11 | ≥ 122 |  |
+| C C# D D# E F F# G G# A A# B | 12 | ≥ 122 |  |
 <!-- end -->
 
 </details>
@@ -211,16 +213,27 @@ Each theorem has two halves. Lean's kernel, its small trusted core, checks that 
 
 ## Check it yourself
 
-You need [elan](https://github.com/leanprover/elan), which installs the right Lean version, and Python 3. The scripts use only Python's standard library. Certificates can reach 100 MB each, so they are regenerated rather than stored here:
+You need [elan](https://github.com/leanprover/elan), which installs the right Lean version, and Python 3. The scripts use only Python's standard library. The certificates are too big to store here (up to 2.8 GB each), so you regenerate them.
+
+To check one scale in a few seconds:
 
 ```bash
 lake build Tunes.Basic
 CADICAL="$(lean --print-prefix)/bin/cadical"
-python3 certify.py results/best.json --cadical "$CADICAL"
-lake build
+python3 certify.py results/best.json --cadical "$CADICAL" --only 0,3,6,9
+lake build Tunes.Results.S0_3_6_9
 ```
 
-`certify.py` allows 10 minutes and 100 MB per scale by default, and prints `NOT certified` for a scale that goes over. Raise the limits with `--limit` (seconds) and `--max-mb`. To try one scale, add `--only 0,3,6,9`.
+To check all 34, allow about half an hour, 20 GB of free disk space and 16 GB of free memory:
+
+```bash
+python3 certify.py results/best.json --cadical "$CADICAL" --proved --limit 7200 --max-mb 3000
+for f in Tunes/Results/*.lean; do lake build "Tunes.Results.$(basename "$f" .lean)"; done
+```
+
+The loop checks one theorem at a time on purpose. The two largest need about 12 GB of memory each, and a plain `lake build` would run them together. Either way, Lean stops with an error if a certificate is missing.
+
+`certify.py` prints `NOT certified` for a scale that goes over `--limit` (seconds) or `--max-mb`. The defaults, 10 minutes and 100 MB, cover the smaller scales. Five settled scales have no theorem because their certificates pass 3 GB.
 
 To search for longer tunes, spending about a minute on each unsolved scale:
 
@@ -244,7 +257,7 @@ results/           the best tune known for each scale
 ## Prior work
 
 - Y.-H. Au, A. Robertson and J. Shallit, [Van der Waerden's Theorem and Avoidability in Words](https://arxiv.org/abs/0812.2466). Section 5 gives the case where every note of a k-note octave is allowed, for k = 2 to 7. They count the steps between notes, so their lengths are one less than the lengths here.
-- If a scale has no three evenly spaced notes at all, the rule only bans repeats, and the answer is one less than a classical van der Waerden number: 8 for two notes, 26 for three.
+- If a scale has no three evenly spaced notes at all, the rule only bans repeats, and the answer is one less than a classical van der Waerden number: 8 for two notes, 26 for three, 75 for four. The last one comes from [W(4;3) = 76](https://en.wikipedia.org/wiki/Van_der_Waerden_number), a published result, and it settles the four 4-note scales listed as `≥ 75`. The search here found tunes of that length but didn't prove the limit itself.
 
 I haven't found the scale-by-scale version elsewhere, but the search was brief. If you know of it, please open an issue.
 

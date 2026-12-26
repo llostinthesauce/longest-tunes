@@ -1,7 +1,7 @@
 """Turn solved scales into Lean theorems (Tunes/Results/*.lean + certs/*.lrat).
 
 The solver writes a certificate that length+1 is impossible; Lean re-checks it.
-usage: certify.py --cadical PATH results.json [--limit SECONDS] [--max-mb MB] [--lanes N] [--only 0,3,6,9]
+usage: certify.py --cadical PATH results.json [--limit SECONDS] [--max-mb MB] [--lanes N] [--only 0,3,6,9] [--proved]
 """
 import argparse, json, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -62,12 +62,15 @@ if __name__ == "__main__":
     p.add_argument("--max-mb", type=float, default=100)
     p.add_argument("--lanes", type=int, default=4)
     p.add_argument("--only", action="append")
+    p.add_argument("--proved", action="store_true", help="only scales that already have a theorem here")
     a = p.parse_args()
     (HERE / "Tunes/Results").mkdir(parents=True, exist_ok=True)
     (HERE / "certs").mkdir(exist_ok=True)
     rows = [r for r in json.load(open(a.results))["rows"] if r["exact"]]
     if a.only:
         rows = [r for r in rows if ",".join(map(str, r["scale"])) in a.only]
+    if a.proved:
+        rows = [r for r in rows if (HERE / "Tunes/Results" / ("S%s.lean" % "_".join(map(str, r["scale"])))).exists()]
     with ThreadPoolExecutor(a.lanes) as ex:
         for line in ex.map(lambda r: one(a, r), rows):
             print(line, flush=True)
