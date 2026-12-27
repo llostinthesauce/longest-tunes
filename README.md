@@ -10,7 +10,7 @@ So C–D–E is banned, whether the notes are next to each other or ten beats ap
 
 Van der Waerden's theorem says every such tune must end, so each scale has a longest one. This project looks for all of them.
 
-**Status:** the first full search finished on December 26, 2026. It settled 39 of the 157 scale types, 34 of them with a Lean proof. The other 118 have only a lower bound, though a known result settles four of those (see [Prior work](#prior-work)). Most of the settled ones are small scales, with four notes or fewer. The longest tune found so far has 122 notes. It uses 10 of the 12 pitches and reads the same backwards.
+**Status:** the first full search finished on December 26, 2026. It settled 39 of the 157 scale types, 34 of them with a Lean proof. The other 118 have only a lower bound, though a known result settles four of those (see [Prior work](#prior-work)). Most of the settled ones are small scales, with four notes or fewer. A follow-up local search on December 27, 2026 improved lower bounds for 24 scales. The longest tune found so far has 130 notes and uses 11 of the 12 pitches.
 
 ## Results
 
@@ -86,7 +86,7 @@ Some of the 157 are the same puzzle in different clothes: if matching up the not
 | C C# D F# G | 5 | ≥ 52 |  |
 | C C# D F# G# | 5 | ≥ 51 |  |
 | C C# D# E F# | 5 | ≥ 78 |  |
-| C C# D# E G | 5 | ≥ 78 |  |
+| C C# D# E G | 5 | ≥ 80 |  |
 | C C# D# F F# | 5 | ≥ 68 |  |
 | C C# D# F A | 5 | = 52 |  |
 | C C# D# F# G | 5 | ≥ 58 |  |
@@ -97,7 +97,7 @@ Some of the 157 are the same puzzle in different clothes: if matching up the not
 | C D E F# G# | 5 | = 34 | [yes](Tunes/Results/S0_2_4_6_8.lean) |
 | C C# D D# E F | 6 | ≥ 82 |  |
 | C C# D D# E F# | 6 | ≥ 81 |  |
-| C C# D D# E G | 6 | ≥ 79 |  |
+| C C# D D# E G | 6 | ≥ 80 |  |
 | C C# D D# E G# | 6 | ≥ 75 |  |
 | C C# D D# F F# | 6 | ≥ 84 |  |
 | C C# D D# F G | 6 | ≥ 75 |  |
@@ -113,7 +113,7 @@ Some of the 157 are the same puzzle in different clothes: if matching up the not
 | C C# D E F A | 6 | ≥ 80 |  |
 | C C# D E F A# | 6 | ≥ 90 |  |
 | C C# D E F# G | 6 | ≥ 68 |  |
-| C C# D E F# G# | 6 | ≥ 60 |  |
+| C C# D E F# G# | 6 | ≥ 62 |  |
 | C C# D E F# A# | 6 | ≥ 66 |  |
 | C C# D E G G# | 6 | ≥ 59 |  |
 | C C# D E G A# | 6 | ≥ 52 |  |
@@ -153,7 +153,7 @@ Some of the 157 are the same puzzle in different clothes: if matching up the not
 | C C# D E F# G A# | 7 | ≥ 78 |  |
 | C C# D E F# G# A# | 7 | ≥ 66 |  |
 | C C# D F F# G# A | 7 | ≥ 96 |  |
-| C C# D# E F# G A | 7 | ≥ 114 |  |
+| C C# D# E F# G A | 7 | ≥ 122 |  |
 | C C# D D# E F F# G | 8 | ≥ 96 |  |
 | C C# D D# E F F# G# | 8 | ≥ 96 |  |
 | C C# D D# E F F# A | 8 | ≥ 93 |  |
@@ -162,35 +162,35 @@ Some of the 157 are the same puzzle in different clothes: if matching up the not
 | C C# D D# E F G A# | 8 | ≥ 90 |  |
 | C C# D D# E F G# A | 8 | ≥ 96 |  |
 | C C# D D# E F# G G# | 8 | ≥ 96 |  |
-| C C# D D# E F# G A | 8 | ≥ 114 |  |
-| C C# D D# E F# G A# | 8 | ≥ 114 |  |
+| C C# D D# E F# G A | 8 | ≥ 122 |  |
+| C C# D D# E F# G A# | 8 | ≥ 122 |  |
 | C C# D D# E F# G# A | 8 | ≥ 95 |  |
 | C C# D D# E F# G# A# | 8 | ≥ 96 |  |
 | C C# D D# E G G# A | 8 | ≥ 96 |  |
-| C C# D D# F F# G G# | 8 | ≥ 105 |  |
-| C C# D D# F F# G# A | 8 | ≥ 116 |  |
+| C C# D D# F F# G G# | 8 | ≥ 107 |  |
+| C C# D D# F F# G# A | 8 | ≥ 122 |  |
 | C C# D D# F F# A A# | 8 | ≥ 92 |  |
 | C C# D D# F# G G# A | 8 | ≥ 94 |  |
 | C C# D E F F# G# A | 8 | ≥ 98 |  |
 | C C# D E F F# G# A# | 8 | ≥ 96 |  |
 | C C# D E F# G G# A# | 8 | ≥ 78 |  |
-| C C# D# E F# G A A# | 8 | ≥ 114 |  |
-| C C# D D# E F F# G G# | 9 | ≥ 107 |  |
-| C C# D D# E F F# G A | 9 | ≥ 114 |  |
-| C C# D D# E F F# G# A | 9 | ≥ 116 |  |
-| C C# D D# E F F# G# A# | 9 | ≥ 97 |  |
+| C C# D# E F# G A A# | 8 | ≥ 122 |  |
+| C C# D D# E F F# G G# | 9 | ≥ 109 |  |
+| C C# D D# E F F# G A | 9 | ≥ 122 |  |
+| C C# D D# E F F# G# A | 9 | ≥ 122 |  |
+| C C# D D# E F F# G# A# | 9 | ≥ 98 |  |
 | C C# D D# E F G G# A | 9 | ≥ 99 |  |
-| C C# D D# E F# G G# A | 9 | ≥ 116 |  |
-| C C# D D# E F# G G# A# | 9 | ≥ 114 |  |
-| C C# D D# E F# G A A# | 9 | ≥ 116 |  |
-| C C# D E F F# G# A A# | 9 | ≥ 100 |  |
-| C C# D D# E F F# G G# A | 10 | ≥ 118 |  |
-| C C# D D# E F F# G G# A# | 10 | ≥ 122 |  |
-| C C# D D# E F F# G A A# | 10 | ≥ 116 |  |
-| C C# D D# E F F# G# A A# | 10 | ≥ 116 |  |
-| C C# D D# E F# G G# A A# | 10 | ≥ 116 |  |
-| C C# D D# E F F# G G# A A# | 11 | ≥ 122 |  |
-| C C# D D# E F F# G G# A A# B | 12 | ≥ 122 |  |
+| C C# D D# E F# G G# A | 9 | ≥ 122 |  |
+| C C# D D# E F# G G# A# | 9 | ≥ 122 |  |
+| C C# D D# E F# G A A# | 9 | ≥ 122 |  |
+| C C# D E F F# G# A A# | 9 | ≥ 103 |  |
+| C C# D D# E F F# G G# A | 10 | ≥ 122 |  |
+| C C# D D# E F F# G G# A# | 10 | ≥ 127 |  |
+| C C# D D# E F F# G A A# | 10 | ≥ 122 |  |
+| C C# D D# E F F# G# A A# | 10 | ≥ 122 |  |
+| C C# D D# E F# G G# A A# | 10 | ≥ 122 |  |
+| C C# D D# E F F# G G# A A# | 11 | ≥ 130 |  |
+| C C# D D# E F F# G G# A A# B | 12 | ≥ 130 |  |
 <!-- end -->
 
 </details>
